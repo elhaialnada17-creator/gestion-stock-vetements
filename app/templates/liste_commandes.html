@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Liste des Commandes</h1>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                {% if commandes %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID Commande</th>
+                                <th>Fournisseur</th>
+                                <th>Date Commande</th>
+                                <th>Statut</th>
+                                <th>Montant Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for commande in commandes %}
+                            <tr>
+                                <td>{{ commande.id_commande }}</td>
+                                <td>{{ commande.fournisseur.nom if commande.fournisseur else 'N/A' }}</td>
+                                <td>{{ commande.date_commande.strftime('%d/%m/%Y %H:%M') if commande.date_commande else 'N/A' }}</td>
+                                <td>
+                                    <span class="badge {% if commande.statut.upper() == 'LIVREE' or commande.statut == 'Livrée' %}bg-success{% elif commande.statut.upper() == 'EN_ATTENTE' or commande.statut == 'en_attente' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                        {{ commande.statut }}
+                                    </span>
+                                </td>
+                                <td>{{ commande.montant_total }} DH</td>
+                                <td>
+                                    <a href="{{ url_for('livraisons.reception_form', commande_id=commande.id_commande) }}" 
+                                       class="btn btn-primary btn-sm">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-seam" viewBox="0 0 16 16">
+                                            <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z"/>
+                                        </svg>
+                                        Réception
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    Aucune commande trouvée.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

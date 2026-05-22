@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Gestion de Stock</h1>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                {% if stocks %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Produit</th>
+                                <th>Référence</th>
+                                <th>Quantité</th>
+                                <th>Seuil d'Alerte</th>
+                                <th>Emplacement</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stock in stocks %}
+                            <tr>
+                                <td>{{ stock.produit.libelle if stock.produit else 'N/A' }}</td>
+                                <td>{{ stock.produit.reference if stock.produit else 'N/A' }}</td>
+                                <td>{{ stock.qte }}</td>
+                                <td>{{ stock.seuil_alerte }}</td>
+                                <td>{{ stock.emplacement }}</td>
+                                <td>
+                                    {% if stock.qte <= stock.seuil_alerte %}
+                                    <span class="badge bg-danger">Alerte</span>
+                                    {% else %}
+                                    <span class="badge bg-success">OK</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    Aucun stock trouvé.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
